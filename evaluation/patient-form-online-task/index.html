@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Patient Registration</title>
+    <script src="script.js"></script>
+  </head>
+  <body>
+    <h2>Patient Registration Form</h2>
+
+    <form onsubmit="return validateForm();">
+      Patient Name:
+      <input type="text" id="name" required />
+      <p id="nameError"></p>
+
+      Age:
+      <input type="number" id="age" />
+      <p id="ageError"></p>
+
+      Password:
+      <input type="password" id="pass" />
+
+      Confirm Password:
+      <input type="password" id="cpass" />
+      <p id="passError"></p>
+
+      Departments:
+      <input type="checkbox" id="d1" /> Cardiology <input type="checkbox" id="d2" /> Neurology <input type="checkbox" id="d3" /> Surgery
+
+      <br /><br />
+
+      <input type="checkbox" id="terms" />
+      I agree to the terms
+      <p id="termsError"></p>
+
+      <input type="submit" value="Register" />
+    </form>
+  </body>
+</html>

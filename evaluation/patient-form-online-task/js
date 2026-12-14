@@ -1,0 +1,54 @@
+function validateForm() {
+  let name = document.getElementById("name").value;
+  let age = document.getElementById("age").value;
+  let pass = document.getElementById("pass").value;
+  let cpass = document.getElementById("cpass").value;
+  let terms = document.getElementById("terms").checked;
+
+  let valid = true;
+
+  let errors = ["nameError", "ageError", "passError", "termsError"];
+
+  for (let i = 0; i < errors.length; i++) {
+    let el = document.getElementById(errors[i]);
+    el.innerHTML = "";
+    el.style.color = "red";
+  }
+
+  if (name == "") {
+    document.getElementById("nameError").innerHTML = "Name required";
+    valid = false;
+  }
+
+  if (age < 1 || age > 120 || age == "") {
+    document.getElementById("ageError").innerHTML = "Age must be 1-120";
+    valid = false;
+  }
+
+  if (pass != cpass) {
+    document.getElementById("passError").innerHTML = "Passwords must match";
+    valid = false;
+  }
+
+  if (terms == false) {
+    document.getElementById("termsError").innerHTML = "Accept terms";
+    valid = false;
+  }
+
+  let departments = [];
+
+  if (document.getElementById("d1").checked) departments.push("Cardiology");
+
+  if (document.getElementById("d2").checked) departments.push("Neurology");
+
+  if (document.getElementById("d3").checked) departments.push("Surgery");
+
+  console.log(departments);
+
+  if (valid == true) {
+    alert("Registration Successful");
+    return true;
+  } else {
+    return false;
+  }
+}
